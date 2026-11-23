@@ -1,0 +1,302 @@
+{
+  "schema": "birdahead-ebd-delivery-evidence-v1",
+  "at": "2026-11-23T02:23:50.926699+00:00",
+  "evidence": "observed experiment",
+  "source": {
+    "provider_release": "EBD_relOct-2026",
+    "citation": "eBird Basic Dataset. Version: EBD_relOct-2026. Cornell Lab of Ornithology, Ithaca, New York. Oct 2026.",
+    "archive": {
+      "bytes": 709557235,
+      "sha256": "a5e4de9f85e7cb9a1fc63d6c1efac9593fbe1a522c6547291d0e44d0f94d358e"
+    },
+    "observations": {
+      "bytes": 5957875299,
+      "sha256": "ccc42b14682f53f87e1d959ab9c22c1ca74fd44304f598e4e9ef9e5b576c8d0f"
+    },
+    "sampling_events": {
+      "bytes": 297073240,
+      "sha256": "3dc00ba1dd60a5e94b156b77bf00dd80f1fc0677fd608930b30d6d1ebec0f5b8"
+    },
+    "terms_of_use": {
+      "sha256": "f9a405f4839e04f43468173962949ea5ffcb84fc91c7c204817881c117184641",
+      "url": "https://www.birds.cornell.edu/home/ebird-data-access-terms-of-use/"
+    },
+    "recommended_citation_sha256": "1f397738b881bc0507fb9575545194b5c66796ce4b58863cce011b2d08b430dd",
+    "metadata_schema": {
+      "document": "eBird_Basic_Dataset_Metadata_v1.16.pdf",
+      "sha256": "23dd749ade22e085dc7e26c118140ce0a3e9fb6e69d4d67caa802b3a8a6aacbb"
+    },
+    "scope": {
+      "states": [
+        [
+          "US-IN"
+        ]
+      ],
+      "counties": 92,
+      "start_date": "2016-01-01",
+      "end_date": "2025-12-31",
+      "all_delivered_rows_approved": {
+        "1": 15347561
+      }
+    },
+    "observation_rows": 15347561,
+    "checklist_rows": 1175915,
+    "complete_checklists": 888546,
+    "shared_checklist_rows": 212584,
+    "observation_count_presence_markers": 347340,
+    "taxon_categories": {
+      "species": 14990667,
+      "issf": 220724,
+      "domestic": 65511,
+      "spuh": 48568,
+      "slash": 12733,
+      "form": 7516,
+      "hybrid": 1842
+    },
+    "protocols": {
+      "P22": 553582,
+      "P21": 360640,
+      "P20": 232401,
+      "P62": 22833,
+      "P54": 4431,
+      "P23": 1300,
+      "P33": 615,
+      "P60": 106,
+      "P81": 6,
+      "P73": 1
+    },
+    "profile_seconds": 36.91,
+    "latest_edit_date": "2026-11-14T12:10:13Z",
+    "notes": "The provider release name carries the October taxonomy vintage; the delivered rows were last edited on 2026-11-14, so the delivery is contemporaneous with the November 2026 references."
+  },
+  "approval": {
+    "status": "unverified_owner_report",
+    "established": [
+      "provider terms of use and citation shipped inside the delivered archive",
+      "the delivered pair shares one release identity, geography and date scope"
+    ],
+    "missing": [
+      "approval letter or saved project record with conditions",
+      "the intended-use/project description actually submitted",
+      "delivery instructions or portal evidence",
+      "grant-specific public derived-product terms",
+      "separate written Status and Trends website/PWA consent"
+    ]
+  },
+  "crosswalk": {
+    "taxonomy": "cached eBird authority 2026 (11,201 species concepts)",
+    "hash": "df9d5be28eebdd20cc23113db85911ca3001ee33b43a27ad0e06cd8b6f9c912f",
+    "name_category_pairs": 674,
+    "accepted": 491,
+    "unresolved": 173,
+    "excluded": 10,
+    "accepted_species_codes": 393,
+    "rules": {
+      "accepted": "exact scientific-name agreement with the pinned taxonomy, or an infraspecific record rolled to an exactly matching species parent",
+      "unresolved": "spuh/slash/hybrid concepts and names absent from the pinned taxonomy; no inferred detection",
+      "excluded": "domestic concepts"
+    },
+    "measured_behaviour": {
+      "feral_only_species_kept": "Rock Pigeon is delivered only as a domestic-category concept and the public barchart publishes its species row; its frequency matched the reference exactly",
+      "domestic_form_beside_species_excluded": "Mallard domestic-category rows are a separately reported form; excluding them removed all 29 residual frequency mismatches"
+    }
+  },
+  "processing": {
+    "commands": [
+      "tooling.geographic_sources extract",
+      "tooling.geographic_crosswalk",
+      "tooling.geographic_engine",
+      "tooling.geographic_validation"
+    ],
+    "limits": {
+      "max_input_bytes": 6600000000,
+      "memory_mb": 6144,
+      "threads": 2,
+      "max_spill_bytes": 20000000000,
+      "disk_reserve_bytes": 20000000000
+    },
+    "measured": {
+      "extraction_seconds": 60,
+      "crosswalk_seconds": 11,
+      "pilot_build_seconds": 58,
+      "validation_seconds": 0.3,
+      "sampled_peak_resident_bytes": 800000000,
+      "build_identity": "7d4d46c5340d772f11e1dffed01b8e4975f3b253852ba00bf6b6d860dcda91f5",
+      "normalized_identity": "1aed94aa1d7deb35651c1c8fb46aff0f17ee9aa77169d7109c4ccaef8c1bdb47",
+      "metrics": {
+        "members": 1175915,
+        "events": 794231,
+        "detections": 12449278,
+        "taxonomy_holds": 183,
+        "excluded_groups": 262968
+      },
+      "parquet_parts": 220,
+      "build_bytes": 2900000,
+      "engine_directory_bytes": 90000000
+    }
+  },
+  "validation": {
+    "reference_count": 7,
+    "reference_samples": 79868,
+    "measured_samples": 78887,
+    "difference": 981,
+    "exact_denominator_bins": 241,
+    "native_bins": 336,
+    "frequency_cells": 23657,
+    "frequency_cells_within_reference_rounding": 23657,
+    "excluded_cells": 443,
+    "counties": [
+      {
+        "location": "US-IN-051",
+        "reference_samples": 14238,
+        "measured_samples": 14137,
+        "difference": 101,
+        "exact_denominator_bins": 33,
+        "max_absolute_denominator_difference": 53,
+        "frequency_diagnostic_bins": 33,
+        "frequency_cells": 3262,
+        "frequency_species": 99,
+        "frequency_cells_within_rounding": 3262,
+        "max_absolute_frequency_difference": 4.987775061027211e-08,
+        "excluded_missing_or_held_cells": 38
+      },
+      {
+        "location": "US-IN-055",
+        "reference_samples": 21947,
+        "measured_samples": 21642,
+        "difference": 305,
+        "exact_denominator_bins": 2,
+        "max_absolute_denominator_difference": 60,
+        "frequency_diagnostic_bins": 2,
+        "frequency_cells": 196,
+        "frequency_species": 99,
+        "frequency_cells_within_rounding": 196,
+        "max_absolute_frequency_difference": 4.981549817095754e-08,
+        "excluded_missing_or_held_cells": 4
+      },
+      {
+        "location": "US-IN-083",
+        "reference_samples": 3074,
+        "measured_samples": 3059,
+        "difference": 15,
+        "exact_denominator_bins": 45,
+        "max_absolute_denominator_difference": 9,
+        "frequency_diagnostic_bins": 45,
+        "frequency_cells": 4392,
+        "frequency_species": 99,
+        "frequency_cells_within_rounding": 4392,
+        "max_absolute_frequency_difference": 4.957264959637442e-08,
+        "excluded_missing_or_held_cells": 108
+      },
+      {
+        "location": "US-IN-125",
+        "reference_samples": 2584,
+        "measured_samples": 2562,
+        "difference": 22,
+        "exact_denominator_bins": 43,
+        "max_absolute_denominator_difference": 10,
+        "frequency_diagnostic_bins": 43,
+        "frequency_cells": 4186,
+        "frequency_species": 99,
+        "frequency_cells_within_rounding": 4186,
+        "max_absolute_frequency_difference": 4.970414202443152e-08,
+        "excluded_missing_or_held_cells": 114
+      },
+      {
+        "location": "US-IN-129",
+        "reference_samples": 2842,
+        "measured_samples": 2787,
+        "difference": 55,
+        "exact_denominator_bins": 45,
+        "max_absolute_denominator_difference": 36,
+        "frequency_diagnostic_bins": 45,
+        "frequency_cells": 4425,
+        "frequency_species": 99,
+        "frequency_cells_within_rounding": 4425,
+        "max_absolute_frequency_difference": 4.949494949307853e-08,
+        "excluded_missing_or_held_cells": 75
+      },
+      {
+        "location": "US-IN-163",
+        "reference_samples": 22222,
+        "measured_samples": 21860,
+        "difference": 362,
+        "exact_denominator_bins": 33,
+        "max_absolute_denominator_difference": 242,
+        "frequency_diagnostic_bins": 33,
+        "frequency_cells": 3250,
+        "frequency_species": 99,
+        "frequency_cells_within_rounding": 3250,
+        "max_absolute_frequency_difference": 4.989059076976332e-08,
+        "excluded_missing_or_held_cells": 50
+      },
+      {
+        "location": "US-IN-173",
+        "reference_samples": 12961,
+        "measured_samples": 12840,
+        "difference": 121,
+        "exact_denominator_bins": 40,
+        "max_absolute_denominator_difference": 71,
+        "frequency_diagnostic_bins": 40,
+        "frequency_cells": 3946,
+        "frequency_species": 99,
+        "frequency_cells_within_rounding": 3946,
+        "max_absolute_frequency_difference": 4.978902953811648e-08,
+        "excluded_missing_or_held_cells": 54
+      }
+    ],
+    "status": "recorded_limitations_not_parity; denominators do not all match, so the release gate stays closed"
+  },
+  "denominator_diagnosis": {
+    "variant_exact_bins": {
+      "complete_checklists": {
+        "exact_bins": 29,
+        "total_actual": 90527,
+        "max_abs": 485
+      },
+      "complete_by_group": {
+        "exact_bins": 318,
+        "total_actual": 79186,
+        "max_abs": 242
+      },
+      "all_checklists": {
+        "exact_bins": 0,
+        "total_actual": 112752,
+        "max_abs": 1145
+      },
+      "complete_modern_protocols": {
+        "exact_bins": 27,
+        "total_actual": 88809,
+        "max_abs": 470
+      },
+      "complete_without_banding": {
+        "exact_bins": 29,
+        "total_actual": 90527,
+        "max_abs": 485
+      }
+    },
+    "leading_hypothesis": "The public county barchart counts slightly more complete checklist units than the delivered EBD contains, concentrated in the Great Backyard Bird Count window (8-21 February across 2016-2025). No EBD-based definition, including a raw ungrouped checklist count, reaches the reference total in those bins.",
+    "quarantine": {
+      "complete_shared_groups_with_inconsistent_effort_metadata_statewide": 1983,
+      "note": "the engine holds every member of a conflicting shared group; 242 of these fall in Greene County"
+    },
+    "absent_species": "Whooping Crane has no rows in the delivered Indiana EBD although the reference barchart reports non-zero frequencies (sensitive-species suppression); it cannot be reproduced from this source."
+  },
+  "resources": {
+    "free_disk_before_delivery_bytes": 132869361664,
+    "free_disk_after_processing_bytes": 122246938624,
+    "physical_memory_bytes": 17179869184,
+    "logical_cpus": 8
+  },
+  "release": {
+    "publication_candidate": false,
+    "geography_package_built": false,
+    "statewide_profiles_built": false,
+    "reasons": [
+      "no approval document establishing grant scope or public derived-product permission",
+      "no separate written Status and Trends website/PWA consent",
+      "denominator parity not achieved (241 of 336 native bins exact; 981 fewer measured samples)",
+      "no recorded owner decision accepting the measured discrepancy"
+    ]
+  }
+}

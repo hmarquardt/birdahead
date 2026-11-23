@@ -68,7 +68,29 @@ def compare(build_path=None, references=PRIVATE/'occurrence/profiles'):
                                  'max_absolute_difference':max(differences,default=None),
                                  'median_absolute_difference':statistics.median(differences) if differences else None,
                                  'reference_rounding_tolerance':5e-7,'within_rounding_tolerance':sum(d<=5e-7 for d in differences)}
-        else:item['frequencies']={'status':'not compared until scope and actual denominators match; investigate first'}
+        else:
+            item['frequencies']={'status':'not compared until scope and actual denominators match; investigate first'}
+            # Diagnostic only: the release gate above still requires every denominator to match.
+            actual_denominators={d['native_bin']:d['actual'] for d in item['denominators']}
+            matched_bins={b for b,expected in enumerate(m['sample_sizes'],1)
+                          if expected is not None and actual_denominators.get(b)==expected}
+            differences=[];excluded=0;compared=set()
+            for row in p['rows']:
+                value=row.get('frequency');month=int(row['start'][5:7]);day=int(row['start'][8:10])
+                b=(month-1)*4+min(4,(day-1)//7+1)
+                if b not in matched_bins:continue
+                actual=by_key.get((location,b,row['species_code']))
+                if value is None or actual is None or actual[2] is None:
+                    excluded+=1;continue
+                differences.append(abs(actual[2]-value));compared.add(row['species_code'])
+            item['partial_frequency_diagnostic']={'scope':'only native bins whose measured denominator equals the reference',
+                'matched_bins':len(matched_bins),'unmatched_bins':48-len(matched_bins),
+                'compared_cells':len(differences),'compared_species':len(compared),
+                'excluded_missing_or_held_cells':excluded,
+                'max_absolute_difference':max(differences,default=None),
+                'median_absolute_difference':statistics.median(differences) if differences else None,
+                'within_reference_rounding_tolerance':sum(d<=5e-7 for d in differences),
+                'interpretation':'measured numerator/taxonomy agreement on matching bins; it is not parity and cannot satisfy the release gate'}
         report['counties'].append(item)
     report['publication_decision']='requires recorded review of discrepancies and coverage; numerical parity is never fabricated'
     return report

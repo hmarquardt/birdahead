@@ -2,10 +2,2223 @@
   "schema": "birdahead-geographic-validation-v1",
   "reference_count": 7,
   "reference_samples": 79868,
-  "historical_validation": "blocked_source_unavailable",
-  "evidence": "real_histogram_reference_inventory_only",
-  "build_identity": null,
-  "counties": [],
+  "historical_validation": "measured",
+  "evidence": "real_ebd_sed_grant_unverified",
+  "build_identity": "7d4d46c5340d772f11e1dffed01b8e4975f3b253852ba00bf6b6d860dcda91f5",
+  "counties": [
+    {
+      "location": "US-IN-051",
+      "reference_sha256": "5347a850ec4ccb45016ab7f914592aecd715770f7602fa6d54a7aeb3913a230a",
+      "source_sha256": "b506126223926a85b94d67fb91a0c45bf6ca02bf146e2dbdf1b81ae1cd89b764",
+      "scope": [
+        2016,
+        2025
+      ],
+      "denominators": [
+        {
+          "native_bin": 1,
+          "reference": 756,
+          "actual": 754,
+          "difference": -2
+        },
+        {
+          "native_bin": 2,
+          "reference": 340,
+          "actual": 340,
+          "difference": 0
+        },
+        {
+          "native_bin": 3,
+          "reference": 318,
+          "actual": 318,
+          "difference": 0
+        },
+        {
+          "native_bin": 4,
+          "reference": 575,
+          "actual": 575,
+          "difference": 0
+        },
+        {
+          "native_bin": 5,
+          "reference": 201,
+          "actual": 200,
+          "difference": -1
+        },
+        {
+          "native_bin": 6,
+          "reference": 271,
+          "actual": 241,
+          "difference": -30
+        },
+        {
+          "native_bin": 7,
+          "reference": 389,
+          "actual": 336,
+          "difference": -53
+        },
+        {
+          "native_bin": 8,
+          "reference": 208,
+          "actual": 208,
+          "difference": 0
+        },
+        {
+          "native_bin": 9,
+          "reference": 247,
+          "actual": 245,
+          "difference": -2
+        },
+        {
+          "native_bin": 10,
+          "reference": 275,
+          "actual": 275,
+          "difference": 0
+        },
+        {
+          "native_bin": 11,
+          "reference": 261,
+          "actual": 261,
+          "difference": 0
+        },
+        {
+          "native_bin": 12,
+          "reference": 473,
+          "actual": 473,
+          "difference": 0
+        },
+        {
+          "native_bin": 13,
+          "reference": 392,
+          "actual": 392,
+          "difference": 0
+        },
+        {
+          "native_bin": 14,
+          "reference": 409,
+          "actual": 409,
+          "difference": 0
+        },
+        {
+          "native_bin": 15,
+          "reference": 467,
+          "actual": 465,
+          "difference": -2
+        },
+        {
+          "native_bin": 16,
+          "reference": 790,
+          "actual": 790,
+          "difference": 0
+        },
+        {
+          "native_bin": 17,
+          "reference": 672,
+          "actual": 670,
+          "difference": -2
+        },
+        {
+          "native_bin": 18,
+          "reference": 461,
+          "actual": 460,
+          "difference": -1
+        },
+        {
+          "native_bin": 19,
+          "reference": 314,
+          "actual": 313,
+          "difference": -1
+        },
+        {
+          "native_bin": 20,
+          "reference": 434,
+          "actual": 434,
+          "difference": 0
+        },
+        {
+          "native_bin": 21,
+          "reference": 145,
+          "actual": 145,
+          "difference": 0
+        },
+        {
+          "native_bin": 22,
+          "reference": 108,
+          "actual": 108,
+          "difference": 0
+        },
+        {
+          "native_bin": 23,
+          "reference": 105,
+          "actual": 105,
+          "difference": 0
+        },
+        {
+          "native_bin": 24,
+          "reference": 220,
+          "actual": 218,
+          "difference": -2
+        },
+        {
+          "native_bin": 25,
+          "reference": 135,
+          "actual": 134,
+          "difference": -1
+        },
+        {
+          "native_bin": 26,
+          "reference": 156,
+          "actual": 156,
+          "difference": 0
+        },
+        {
+          "native_bin": 27,
+          "reference": 177,
+          "actual": 177,
+          "difference": 0
+        },
+        {
+          "native_bin": 28,
+          "reference": 263,
+          "actual": 263,
+          "difference": 0
+        },
+        {
+          "native_bin": 29,
+          "reference": 223,
+          "actual": 223,
+          "difference": 0
+        },
+        {
+          "native_bin": 30,
+          "reference": 213,
+          "actual": 213,
+          "difference": 0
+        },
+        {
+          "native_bin": 31,
+          "reference": 306,
+          "actual": 305,
+          "difference": -1
+        },
+        {
+          "native_bin": 32,
+          "reference": 367,
+          "actual": 367,
+          "difference": 0
+        },
+        {
+          "native_bin": 33,
+          "reference": 311,
+          "actual": 310,
+          "difference": -1
+        },
+        {
+          "native_bin": 34,
+          "reference": 246,
+          "actual": 246,
+          "difference": 0
+        },
+        {
+          "native_bin": 35,
+          "reference": 180,
+          "actual": 180,
+          "difference": 0
+        },
+        {
+          "native_bin": 36,
+          "reference": 211,
+          "actual": 211,
+          "difference": 0
+        },
+        {
+          "native_bin": 37,
+          "reference": 172,
+          "actual": 172,
+          "difference": 0
+        },
+        {
+          "native_bin": 38,
+          "reference": 229,
+          "actual": 229,
+          "difference": 0
+        },
+        {
+          "native_bin": 39,
+          "reference": 139,
+          "actual": 139,
+          "difference": 0
+        },
+        {
+          "native_bin": 40,
+          "reference": 231,
+          "actual": 231,
+          "difference": 0
+        },
+        {
+          "native_bin": 41,
+          "reference": 208,
+          "actual": 208,
+          "difference": 0
+        },
+        {
+          "native_bin": 42,
+          "reference": 164,
+          "actual": 164,
+          "difference": 0
+        },
+        {
+          "native_bin": 43,
+          "reference": 151,
+          "actual": 151,
+          "difference": 0
+        },
+        {
+          "native_bin": 44,
+          "reference": 246,
+          "actual": 246,
+          "difference": 0
+        },
+        {
+          "native_bin": 45,
+          "reference": 180,
+          "actual": 180,
+          "difference": 0
+        },
+        {
+          "native_bin": 46,
+          "reference": 231,
+          "actual": 230,
+          "difference": -1
+        },
+        {
+          "native_bin": 47,
+          "reference": 241,
+          "actual": 241,
+          "difference": 0
+        },
+        {
+          "native_bin": 48,
+          "reference": 427,
+          "actual": 426,
+          "difference": -1
+        }
+      ],
+      "denominator_status": "scope_or_support_mismatch",
+      "max_absolute_denominator_difference": 53,
+      "frequencies": {
+        "status": "not compared until scope and actual denominators match; investigate first"
+      },
+      "partial_frequency_diagnostic": {
+        "scope": "only native bins whose measured denominator equals the reference",
+        "matched_bins": 33,
+        "unmatched_bins": 15,
+        "compared_cells": 3262,
+        "compared_species": 99,
+        "excluded_missing_or_held_cells": 38,
+        "max_absolute_difference": 4.987775061027211e-08,
+        "median_absolute_difference": 2.222222218739578e-08,
+        "within_reference_rounding_tolerance": 3262,
+        "interpretation": "measured numerator/taxonomy agreement on matching bins; it is not parity and cannot satisfy the release gate"
+      }
+    },
+    {
+      "location": "US-IN-055",
+      "reference_sha256": "d062b5b9ac5a4ee0acb27c24c1e97e5746268df1b2c564331b13e1eb19bdfa80",
+      "source_sha256": "7f2a8931394f4fa6c43a176f1ef02eb54ec65fe0155f4d6edc0f49d20d6dd7c1",
+      "scope": [
+        2016,
+        2025
+      ],
+      "denominators": [
+        {
+          "native_bin": 1,
+          "reference": 433,
+          "actual": 430,
+          "difference": -3
+        },
+        {
+          "native_bin": 2,
+          "reference": 174,
+          "actual": 174,
+          "difference": 0
+        },
+        {
+          "native_bin": 3,
+          "reference": 288,
+          "actual": 285,
+          "difference": -3
+        },
+        {
+          "native_bin": 4,
+          "reference": 456,
+          "actual": 454,
+          "difference": -2
+        },
+        {
+          "native_bin": 5,
+          "reference": 439,
+          "actual": 435,
+          "difference": -4
+        },
+        {
+          "native_bin": 6,
+          "reference": 533,
+          "actual": 524,
+          "difference": -9
+        },
+        {
+          "native_bin": 7,
+          "reference": 796,
+          "actual": 736,
+          "difference": -60
+        },
+        {
+          "native_bin": 8,
+          "reference": 902,
+          "actual": 901,
+          "difference": -1
+        },
+        {
+          "native_bin": 9,
+          "reference": 917,
+          "actual": 912,
+          "difference": -5
+        },
+        {
+          "native_bin": 10,
+          "reference": 639,
+          "actual": 637,
+          "difference": -2
+        },
+        {
+          "native_bin": 11,
+          "reference": 495,
+          "actual": 491,
+          "difference": -4
+        },
+        {
+          "native_bin": 12,
+          "reference": 861,
+          "actual": 850,
+          "difference": -11
+        },
+        {
+          "native_bin": 13,
+          "reference": 547,
+          "actual": 544,
+          "difference": -3
+        },
+        {
+          "native_bin": 14,
+          "reference": 775,
+          "actual": 761,
+          "difference": -14
+        },
+        {
+          "native_bin": 15,
+          "reference": 725,
+          "actual": 718,
+          "difference": -7
+        },
+        {
+          "native_bin": 16,
+          "reference": 977,
+          "actual": 969,
+          "difference": -8
+        },
+        {
+          "native_bin": 17,
+          "reference": 754,
+          "actual": 753,
+          "difference": -1
+        },
+        {
+          "native_bin": 18,
+          "reference": 940,
+          "actual": 926,
+          "difference": -14
+        },
+        {
+          "native_bin": 19,
+          "reference": 571,
+          "actual": 569,
+          "difference": -2
+        },
+        {
+          "native_bin": 20,
+          "reference": 789,
+          "actual": 784,
+          "difference": -5
+        },
+        {
+          "native_bin": 21,
+          "reference": 407,
+          "actual": 403,
+          "difference": -4
+        },
+        {
+          "native_bin": 22,
+          "reference": 236,
+          "actual": 235,
+          "difference": -1
+        },
+        {
+          "native_bin": 23,
+          "reference": 261,
+          "actual": 259,
+          "difference": -2
+        },
+        {
+          "native_bin": 24,
+          "reference": 271,
+          "actual": 271,
+          "difference": 0
+        },
+        {
+          "native_bin": 25,
+          "reference": 263,
+          "actual": 262,
+          "difference": -1
+        },
+        {
+          "native_bin": 26,
+          "reference": 335,
+          "actual": 333,
+          "difference": -2
+        },
+        {
+          "native_bin": 27,
+          "reference": 273,
+          "actual": 271,
+          "difference": -2
+        },
+        {
+          "native_bin": 28,
+          "reference": 474,
+          "actual": 471,
+          "difference": -3
+        },
+        {
+          "native_bin": 29,
+          "reference": 284,
+          "actual": 267,
+          "difference": -17
+        },
+        {
+          "native_bin": 30,
+          "reference": 326,
+          "actual": 316,
+          "difference": -10
+        },
+        {
+          "native_bin": 31,
+          "reference": 333,
+          "actual": 328,
+          "difference": -5
+        },
+        {
+          "native_bin": 32,
+          "reference": 497,
+          "actual": 480,
+          "difference": -17
+        },
+        {
+          "native_bin": 33,
+          "reference": 356,
+          "actual": 346,
+          "difference": -10
+        },
+        {
+          "native_bin": 34,
+          "reference": 246,
+          "actual": 244,
+          "difference": -2
+        },
+        {
+          "native_bin": 35,
+          "reference": 260,
+          "actual": 241,
+          "difference": -19
+        },
+        {
+          "native_bin": 36,
+          "reference": 316,
+          "actual": 312,
+          "difference": -4
+        },
+        {
+          "native_bin": 37,
+          "reference": 289,
+          "actual": 287,
+          "difference": -2
+        },
+        {
+          "native_bin": 38,
+          "reference": 418,
+          "actual": 406,
+          "difference": -12
+        },
+        {
+          "native_bin": 39,
+          "reference": 368,
+          "actual": 362,
+          "difference": -6
+        },
+        {
+          "native_bin": 40,
+          "reference": 446,
+          "actual": 436,
+          "difference": -10
+        },
+        {
+          "native_bin": 41,
+          "reference": 267,
+          "actual": 265,
+          "difference": -2
+        },
+        {
+          "native_bin": 42,
+          "reference": 236,
+          "actual": 232,
+          "difference": -4
+        },
+        {
+          "native_bin": 43,
+          "reference": 212,
+          "actual": 211,
+          "difference": -1
+        },
+        {
+          "native_bin": 44,
+          "reference": 348,
+          "actual": 347,
+          "difference": -1
+        },
+        {
+          "native_bin": 45,
+          "reference": 132,
+          "actual": 131,
+          "difference": -1
+        },
+        {
+          "native_bin": 46,
+          "reference": 216,
+          "actual": 215,
+          "difference": -1
+        },
+        {
+          "native_bin": 47,
+          "reference": 562,
+          "actual": 558,
+          "difference": -4
+        },
+        {
+          "native_bin": 48,
+          "reference": 304,
+          "actual": 300,
+          "difference": -4
+        }
+      ],
+      "denominator_status": "scope_or_support_mismatch",
+      "max_absolute_denominator_difference": 60,
+      "frequencies": {
+        "status": "not compared until scope and actual denominators match; investigate first"
+      },
+      "partial_frequency_diagnostic": {
+        "scope": "only native bins whose measured denominator equals the reference",
+        "matched_bins": 2,
+        "unmatched_bins": 46,
+        "compared_cells": 196,
+        "compared_species": 99,
+        "excluded_missing_or_held_cells": 4,
+        "max_absolute_difference": 4.981549817095754e-08,
+        "median_absolute_difference": 1.6348560050866157e-08,
+        "within_reference_rounding_tolerance": 196,
+        "interpretation": "measured numerator/taxonomy agreement on matching bins; it is not parity and cannot satisfy the release gate"
+      }
+    },
+    {
+      "location": "US-IN-083",
+      "reference_sha256": "d520446f9fc1130ace838c4e88ac746f186a70db3a6f89920290a1c4d0302eaa",
+      "source_sha256": "883302cc83909d812070bc7654fb44c81d9549374cf122bd7d5a0a166069c104",
+      "scope": [
+        2016,
+        2025
+      ],
+      "denominators": [
+        {
+          "native_bin": 1,
+          "reference": 265,
+          "actual": 264,
+          "difference": -1
+        },
+        {
+          "native_bin": 2,
+          "reference": 61,
+          "actual": 61,
+          "difference": 0
+        },
+        {
+          "native_bin": 3,
+          "reference": 66,
+          "actual": 66,
+          "difference": 0
+        },
+        {
+          "native_bin": 4,
+          "reference": 81,
+          "actual": 81,
+          "difference": 0
+        },
+        {
+          "native_bin": 5,
+          "reference": 52,
+          "actual": 52,
+          "difference": 0
+        },
+        {
+          "native_bin": 6,
+          "reference": 67,
+          "actual": 62,
+          "difference": -5
+        },
+        {
+          "native_bin": 7,
+          "reference": 111,
+          "actual": 102,
+          "difference": -9
+        },
+        {
+          "native_bin": 8,
+          "reference": 50,
+          "actual": 50,
+          "difference": 0
+        },
+        {
+          "native_bin": 9,
+          "reference": 56,
+          "actual": 56,
+          "difference": 0
+        },
+        {
+          "native_bin": 10,
+          "reference": 57,
+          "actual": 57,
+          "difference": 0
+        },
+        {
+          "native_bin": 11,
+          "reference": 38,
+          "actual": 38,
+          "difference": 0
+        },
+        {
+          "native_bin": 12,
+          "reference": 82,
+          "actual": 82,
+          "difference": 0
+        },
+        {
+          "native_bin": 13,
+          "reference": 73,
+          "actual": 73,
+          "difference": 0
+        },
+        {
+          "native_bin": 14,
+          "reference": 109,
+          "actual": 109,
+          "difference": 0
+        },
+        {
+          "native_bin": 15,
+          "reference": 100,
+          "actual": 100,
+          "difference": 0
+        },
+        {
+          "native_bin": 16,
+          "reference": 165,
+          "actual": 165,
+          "difference": 0
+        },
+        {
+          "native_bin": 17,
+          "reference": 177,
+          "actual": 177,
+          "difference": 0
+        },
+        {
+          "native_bin": 18,
+          "reference": 117,
+          "actual": 117,
+          "difference": 0
+        },
+        {
+          "native_bin": 19,
+          "reference": 64,
+          "actual": 64,
+          "difference": 0
+        },
+        {
+          "native_bin": 20,
+          "reference": 74,
+          "actual": 74,
+          "difference": 0
+        },
+        {
+          "native_bin": 21,
+          "reference": 29,
+          "actual": 29,
+          "difference": 0
+        },
+        {
+          "native_bin": 22,
+          "reference": 53,
+          "actual": 53,
+          "difference": 0
+        },
+        {
+          "native_bin": 23,
+          "reference": 31,
+          "actual": 31,
+          "difference": 0
+        },
+        {
+          "native_bin": 24,
+          "reference": 41,
+          "actual": 41,
+          "difference": 0
+        },
+        {
+          "native_bin": 25,
+          "reference": 30,
+          "actual": 30,
+          "difference": 0
+        },
+        {
+          "native_bin": 26,
+          "reference": 30,
+          "actual": 30,
+          "difference": 0
+        },
+        {
+          "native_bin": 27,
+          "reference": 22,
+          "actual": 22,
+          "difference": 0
+        },
+        {
+          "native_bin": 28,
+          "reference": 52,
+          "actual": 52,
+          "difference": 0
+        },
+        {
+          "native_bin": 29,
+          "reference": 28,
+          "actual": 28,
+          "difference": 0
+        },
+        {
+          "native_bin": 30,
+          "reference": 28,
+          "actual": 28,
+          "difference": 0
+        },
+        {
+          "native_bin": 31,
+          "reference": 43,
+          "actual": 43,
+          "difference": 0
+        },
+        {
+          "native_bin": 32,
+          "reference": 51,
+          "actual": 51,
+          "difference": 0
+        },
+        {
+          "native_bin": 33,
+          "reference": 50,
+          "actual": 50,
+          "difference": 0
+        },
+        {
+          "native_bin": 34,
+          "reference": 61,
+          "actual": 61,
+          "difference": 0
+        },
+        {
+          "native_bin": 35,
+          "reference": 54,
+          "actual": 54,
+          "difference": 0
+        },
+        {
+          "native_bin": 36,
+          "reference": 59,
+          "actual": 59,
+          "difference": 0
+        },
+        {
+          "native_bin": 37,
+          "reference": 49,
+          "actual": 49,
+          "difference": 0
+        },
+        {
+          "native_bin": 38,
+          "reference": 33,
+          "actual": 33,
+          "difference": 0
+        },
+        {
+          "native_bin": 39,
+          "reference": 27,
+          "actual": 27,
+          "difference": 0
+        },
+        {
+          "native_bin": 40,
+          "reference": 60,
+          "actual": 60,
+          "difference": 0
+        },
+        {
+          "native_bin": 41,
+          "reference": 42,
+          "actual": 42,
+          "difference": 0
+        },
+        {
+          "native_bin": 42,
+          "reference": 43,
+          "actual": 43,
+          "difference": 0
+        },
+        {
+          "native_bin": 43,
+          "reference": 39,
+          "actual": 39,
+          "difference": 0
+        },
+        {
+          "native_bin": 44,
+          "reference": 57,
+          "actual": 57,
+          "difference": 0
+        },
+        {
+          "native_bin": 45,
+          "reference": 36,
+          "actual": 36,
+          "difference": 0
+        },
+        {
+          "native_bin": 46,
+          "reference": 26,
+          "actual": 26,
+          "difference": 0
+        },
+        {
+          "native_bin": 47,
+          "reference": 30,
+          "actual": 30,
+          "difference": 0
+        },
+        {
+          "native_bin": 48,
+          "reference": 105,
+          "actual": 105,
+          "difference": 0
+        }
+      ],
+      "denominator_status": "scope_or_support_mismatch",
+      "max_absolute_denominator_difference": 9,
+      "frequencies": {
+        "status": "not compared until scope and actual denominators match; investigate first"
+      },
+      "partial_frequency_diagnostic": {
+        "scope": "only native bins whose measured denominator equals the reference",
+        "matched_bins": 45,
+        "unmatched_bins": 3,
+        "compared_cells": 4392,
+        "compared_species": 99,
+        "excluded_missing_or_held_cells": 108,
+        "max_absolute_difference": 4.957264959637442e-08,
+        "median_absolute_difference": 1.0526315791237195e-08,
+        "within_reference_rounding_tolerance": 4392,
+        "interpretation": "measured numerator/taxonomy agreement on matching bins; it is not parity and cannot satisfy the release gate"
+      }
+    },
+    {
+      "location": "US-IN-125",
+      "reference_sha256": "c3fc5d1c9a650c30cf9337ed763b49ca78ffd3c24c2bcaa0e121ad52e232fbf4",
+      "source_sha256": "7563cbbd78a67cc4b840d68ec149ad0da7a61b5ece96e5ba2e90e85e57159831",
+      "scope": [
+        2016,
+        2025
+      ],
+      "denominators": [
+        {
+          "native_bin": 1,
+          "reference": 126,
+          "actual": 126,
+          "difference": 0
+        },
+        {
+          "native_bin": 2,
+          "reference": 54,
+          "actual": 54,
+          "difference": 0
+        },
+        {
+          "native_bin": 3,
+          "reference": 68,
+          "actual": 68,
+          "difference": 0
+        },
+        {
+          "native_bin": 4,
+          "reference": 64,
+          "actual": 64,
+          "difference": 0
+        },
+        {
+          "native_bin": 5,
+          "reference": 26,
+          "actual": 26,
+          "difference": 0
+        },
+        {
+          "native_bin": 6,
+          "reference": 22,
+          "actual": 13,
+          "difference": -9
+        },
+        {
+          "native_bin": 7,
+          "reference": 63,
+          "actual": 53,
+          "difference": -10
+        },
+        {
+          "native_bin": 8,
+          "reference": 46,
+          "actual": 46,
+          "difference": 0
+        },
+        {
+          "native_bin": 9,
+          "reference": 41,
+          "actual": 41,
+          "difference": 0
+        },
+        {
+          "native_bin": 10,
+          "reference": 36,
+          "actual": 35,
+          "difference": -1
+        },
+        {
+          "native_bin": 11,
+          "reference": 26,
+          "actual": 26,
+          "difference": 0
+        },
+        {
+          "native_bin": 12,
+          "reference": 46,
+          "actual": 46,
+          "difference": 0
+        },
+        {
+          "native_bin": 13,
+          "reference": 53,
+          "actual": 53,
+          "difference": 0
+        },
+        {
+          "native_bin": 14,
+          "reference": 86,
+          "actual": 86,
+          "difference": 0
+        },
+        {
+          "native_bin": 15,
+          "reference": 106,
+          "actual": 106,
+          "difference": 0
+        },
+        {
+          "native_bin": 16,
+          "reference": 169,
+          "actual": 169,
+          "difference": 0
+        },
+        {
+          "native_bin": 17,
+          "reference": 148,
+          "actual": 148,
+          "difference": 0
+        },
+        {
+          "native_bin": 18,
+          "reference": 83,
+          "actual": 83,
+          "difference": 0
+        },
+        {
+          "native_bin": 19,
+          "reference": 80,
+          "actual": 80,
+          "difference": 0
+        },
+        {
+          "native_bin": 20,
+          "reference": 97,
+          "actual": 97,
+          "difference": 0
+        },
+        {
+          "native_bin": 21,
+          "reference": 42,
+          "actual": 42,
+          "difference": 0
+        },
+        {
+          "native_bin": 22,
+          "reference": 70,
+          "actual": 70,
+          "difference": 0
+        },
+        {
+          "native_bin": 23,
+          "reference": 26,
+          "actual": 26,
+          "difference": 0
+        },
+        {
+          "native_bin": 24,
+          "reference": 35,
+          "actual": 34,
+          "difference": -1
+        },
+        {
+          "native_bin": 25,
+          "reference": 25,
+          "actual": 25,
+          "difference": 0
+        },
+        {
+          "native_bin": 26,
+          "reference": 29,
+          "actual": 29,
+          "difference": 0
+        },
+        {
+          "native_bin": 27,
+          "reference": 33,
+          "actual": 33,
+          "difference": 0
+        },
+        {
+          "native_bin": 28,
+          "reference": 62,
+          "actual": 62,
+          "difference": 0
+        },
+        {
+          "native_bin": 29,
+          "reference": 59,
+          "actual": 59,
+          "difference": 0
+        },
+        {
+          "native_bin": 30,
+          "reference": 51,
+          "actual": 51,
+          "difference": 0
+        },
+        {
+          "native_bin": 31,
+          "reference": 62,
+          "actual": 62,
+          "difference": 0
+        },
+        {
+          "native_bin": 32,
+          "reference": 77,
+          "actual": 77,
+          "difference": 0
+        },
+        {
+          "native_bin": 33,
+          "reference": 45,
+          "actual": 44,
+          "difference": -1
+        },
+        {
+          "native_bin": 34,
+          "reference": 34,
+          "actual": 34,
+          "difference": 0
+        },
+        {
+          "native_bin": 35,
+          "reference": 36,
+          "actual": 36,
+          "difference": 0
+        },
+        {
+          "native_bin": 36,
+          "reference": 41,
+          "actual": 41,
+          "difference": 0
+        },
+        {
+          "native_bin": 37,
+          "reference": 26,
+          "actual": 26,
+          "difference": 0
+        },
+        {
+          "native_bin": 38,
+          "reference": 48,
+          "actual": 48,
+          "difference": 0
+        },
+        {
+          "native_bin": 39,
+          "reference": 22,
+          "actual": 22,
+          "difference": 0
+        },
+        {
+          "native_bin": 40,
+          "reference": 32,
+          "actual": 32,
+          "difference": 0
+        },
+        {
+          "native_bin": 41,
+          "reference": 22,
+          "actual": 22,
+          "difference": 0
+        },
+        {
+          "native_bin": 42,
+          "reference": 17,
+          "actual": 17,
+          "difference": 0
+        },
+        {
+          "native_bin": 43,
+          "reference": 26,
+          "actual": 26,
+          "difference": 0
+        },
+        {
+          "native_bin": 44,
+          "reference": 21,
+          "actual": 21,
+          "difference": 0
+        },
+        {
+          "native_bin": 45,
+          "reference": 18,
+          "actual": 18,
+          "difference": 0
+        },
+        {
+          "native_bin": 46,
+          "reference": 13,
+          "actual": 13,
+          "difference": 0
+        },
+        {
+          "native_bin": 47,
+          "reference": 18,
+          "actual": 18,
+          "difference": 0
+        },
+        {
+          "native_bin": 48,
+          "reference": 154,
+          "actual": 154,
+          "difference": 0
+        }
+      ],
+      "denominator_status": "scope_or_support_mismatch",
+      "max_absolute_denominator_difference": 10,
+      "frequencies": {
+        "status": "not compared until scope and actual denominators match; investigate first"
+      },
+      "partial_frequency_diagnostic": {
+        "scope": "only native bins whose measured denominator equals the reference",
+        "matched_bins": 43,
+        "unmatched_bins": 5,
+        "compared_cells": 4186,
+        "compared_species": 99,
+        "excluded_missing_or_held_cells": 114,
+        "max_absolute_difference": 4.970414202443152e-08,
+        "median_absolute_difference": 1.2121212117355284e-08,
+        "within_reference_rounding_tolerance": 4186,
+        "interpretation": "measured numerator/taxonomy agreement on matching bins; it is not parity and cannot satisfy the release gate"
+      }
+    },
+    {
+      "location": "US-IN-129",
+      "reference_sha256": "8f9ac60901b0c7aca90aaa3d1fc6cf463e505ce9992da1e00aeb4c491986571b",
+      "source_sha256": "0eb537dcc61ceed2342d5c9c5a8dd06020ea44997c0263cc87b09be79af09aca",
+      "scope": [
+        2016,
+        2025
+      ],
+      "denominators": [
+        {
+          "native_bin": 1,
+          "reference": 61,
+          "actual": 61,
+          "difference": 0
+        },
+        {
+          "native_bin": 2,
+          "reference": 56,
+          "actual": 56,
+          "difference": 0
+        },
+        {
+          "native_bin": 3,
+          "reference": 35,
+          "actual": 35,
+          "difference": 0
+        },
+        {
+          "native_bin": 4,
+          "reference": 88,
+          "actual": 88,
+          "difference": 0
+        },
+        {
+          "native_bin": 5,
+          "reference": 48,
+          "actual": 48,
+          "difference": 0
+        },
+        {
+          "native_bin": 6,
+          "reference": 80,
+          "actual": 62,
+          "difference": -18
+        },
+        {
+          "native_bin": 7,
+          "reference": 103,
+          "actual": 67,
+          "difference": -36
+        },
+        {
+          "native_bin": 8,
+          "reference": 51,
+          "actual": 50,
+          "difference": -1
+        },
+        {
+          "native_bin": 9,
+          "reference": 61,
+          "actual": 61,
+          "difference": 0
+        },
+        {
+          "native_bin": 10,
+          "reference": 43,
+          "actual": 43,
+          "difference": 0
+        },
+        {
+          "native_bin": 11,
+          "reference": 56,
+          "actual": 56,
+          "difference": 0
+        },
+        {
+          "native_bin": 12,
+          "reference": 99,
+          "actual": 99,
+          "difference": 0
+        },
+        {
+          "native_bin": 13,
+          "reference": 62,
+          "actual": 62,
+          "difference": 0
+        },
+        {
+          "native_bin": 14,
+          "reference": 72,
+          "actual": 72,
+          "difference": 0
+        },
+        {
+          "native_bin": 15,
+          "reference": 73,
+          "actual": 73,
+          "difference": 0
+        },
+        {
+          "native_bin": 16,
+          "reference": 154,
+          "actual": 154,
+          "difference": 0
+        },
+        {
+          "native_bin": 17,
+          "reference": 150,
+          "actual": 150,
+          "difference": 0
+        },
+        {
+          "native_bin": 18,
+          "reference": 97,
+          "actual": 97,
+          "difference": 0
+        },
+        {
+          "native_bin": 19,
+          "reference": 69,
+          "actual": 69,
+          "difference": 0
+        },
+        {
+          "native_bin": 20,
+          "reference": 146,
+          "actual": 146,
+          "difference": 0
+        },
+        {
+          "native_bin": 21,
+          "reference": 79,
+          "actual": 79,
+          "difference": 0
+        },
+        {
+          "native_bin": 22,
+          "reference": 57,
+          "actual": 57,
+          "difference": 0
+        },
+        {
+          "native_bin": 23,
+          "reference": 48,
+          "actual": 48,
+          "difference": 0
+        },
+        {
+          "native_bin": 24,
+          "reference": 72,
+          "actual": 72,
+          "difference": 0
+        },
+        {
+          "native_bin": 25,
+          "reference": 52,
+          "actual": 52,
+          "difference": 0
+        },
+        {
+          "native_bin": 26,
+          "reference": 58,
+          "actual": 58,
+          "difference": 0
+        },
+        {
+          "native_bin": 27,
+          "reference": 48,
+          "actual": 48,
+          "difference": 0
+        },
+        {
+          "native_bin": 28,
+          "reference": 68,
+          "actual": 68,
+          "difference": 0
+        },
+        {
+          "native_bin": 29,
+          "reference": 51,
+          "actual": 51,
+          "difference": 0
+        },
+        {
+          "native_bin": 30,
+          "reference": 30,
+          "actual": 30,
+          "difference": 0
+        },
+        {
+          "native_bin": 31,
+          "reference": 57,
+          "actual": 57,
+          "difference": 0
+        },
+        {
+          "native_bin": 32,
+          "reference": 78,
+          "actual": 78,
+          "difference": 0
+        },
+        {
+          "native_bin": 33,
+          "reference": 34,
+          "actual": 34,
+          "difference": 0
+        },
+        {
+          "native_bin": 34,
+          "reference": 35,
+          "actual": 35,
+          "difference": 0
+        },
+        {
+          "native_bin": 35,
+          "reference": 37,
+          "actual": 37,
+          "difference": 0
+        },
+        {
+          "native_bin": 36,
+          "reference": 39,
+          "actual": 39,
+          "difference": 0
+        },
+        {
+          "native_bin": 37,
+          "reference": 33,
+          "actual": 33,
+          "difference": 0
+        },
+        {
+          "native_bin": 38,
+          "reference": 36,
+          "actual": 36,
+          "difference": 0
+        },
+        {
+          "native_bin": 39,
+          "reference": 42,
+          "actual": 42,
+          "difference": 0
+        },
+        {
+          "native_bin": 40,
+          "reference": 45,
+          "actual": 45,
+          "difference": 0
+        },
+        {
+          "native_bin": 41,
+          "reference": 31,
+          "actual": 31,
+          "difference": 0
+        },
+        {
+          "native_bin": 42,
+          "reference": 24,
+          "actual": 24,
+          "difference": 0
+        },
+        {
+          "native_bin": 43,
+          "reference": 23,
+          "actual": 23,
+          "difference": 0
+        },
+        {
+          "native_bin": 44,
+          "reference": 34,
+          "actual": 34,
+          "difference": 0
+        },
+        {
+          "native_bin": 45,
+          "reference": 25,
+          "actual": 25,
+          "difference": 0
+        },
+        {
+          "native_bin": 46,
+          "reference": 26,
+          "actual": 26,
+          "difference": 0
+        },
+        {
+          "native_bin": 47,
+          "reference": 33,
+          "actual": 33,
+          "difference": 0
+        },
+        {
+          "native_bin": 48,
+          "reference": 43,
+          "actual": 43,
+          "difference": 0
+        }
+      ],
+      "denominator_status": "scope_or_support_mismatch",
+      "max_absolute_denominator_difference": 36,
+      "frequencies": {
+        "status": "not compared until scope and actual denominators match; investigate first"
+      },
+      "partial_frequency_diagnostic": {
+        "scope": "only native bins whose measured denominator equals the reference",
+        "matched_bins": 45,
+        "unmatched_bins": 3,
+        "compared_cells": 4425,
+        "compared_species": 99,
+        "excluded_missing_or_held_cells": 75,
+        "max_absolute_difference": 4.949494949307853e-08,
+        "median_absolute_difference": 1.643835617626266e-08,
+        "within_reference_rounding_tolerance": 4425,
+        "interpretation": "measured numerator/taxonomy agreement on matching bins; it is not parity and cannot satisfy the release gate"
+      }
+    },
+    {
+      "location": "US-IN-163",
+      "reference_sha256": "e18270ebb3a21f8d2d4dd0d5c1884b212aabb8c93d7afbfcebeb63ea217f02e1",
+      "source_sha256": "c358ffb4db70567fcb4f959b2e79064fb855906a9fe542b563f6a5b1230a90a4",
+      "scope": [
+        2016,
+        2025
+      ],
+      "denominators": [
+        {
+          "native_bin": 1,
+          "reference": 924,
+          "actual": 924,
+          "difference": 0
+        },
+        {
+          "native_bin": 2,
+          "reference": 644,
+          "actual": 643,
+          "difference": -1
+        },
+        {
+          "native_bin": 3,
+          "reference": 497,
+          "actual": 497,
+          "difference": 0
+        },
+        {
+          "native_bin": 4,
+          "reference": 742,
+          "actual": 740,
+          "difference": -2
+        },
+        {
+          "native_bin": 5,
+          "reference": 399,
+          "actual": 399,
+          "difference": 0
+        },
+        {
+          "native_bin": 6,
+          "reference": 631,
+          "actual": 529,
+          "difference": -102
+        },
+        {
+          "native_bin": 7,
+          "reference": 887,
+          "actual": 645,
+          "difference": -242
+        },
+        {
+          "native_bin": 8,
+          "reference": 428,
+          "actual": 427,
+          "difference": -1
+        },
+        {
+          "native_bin": 9,
+          "reference": 452,
+          "actual": 451,
+          "difference": -1
+        },
+        {
+          "native_bin": 10,
+          "reference": 457,
+          "actual": 457,
+          "difference": 0
+        },
+        {
+          "native_bin": 11,
+          "reference": 437,
+          "actual": 437,
+          "difference": 0
+        },
+        {
+          "native_bin": 12,
+          "reference": 815,
+          "actual": 813,
+          "difference": -2
+        },
+        {
+          "native_bin": 13,
+          "reference": 642,
+          "actual": 642,
+          "difference": 0
+        },
+        {
+          "native_bin": 14,
+          "reference": 666,
+          "actual": 665,
+          "difference": -1
+        },
+        {
+          "native_bin": 15,
+          "reference": 775,
+          "actual": 773,
+          "difference": -2
+        },
+        {
+          "native_bin": 16,
+          "reference": 1226,
+          "actual": 1224,
+          "difference": -2
+        },
+        {
+          "native_bin": 17,
+          "reference": 1065,
+          "actual": 1065,
+          "difference": 0
+        },
+        {
+          "native_bin": 18,
+          "reference": 915,
+          "actual": 914,
+          "difference": -1
+        },
+        {
+          "native_bin": 19,
+          "reference": 586,
+          "actual": 585,
+          "difference": -1
+        },
+        {
+          "native_bin": 20,
+          "reference": 533,
+          "actual": 533,
+          "difference": 0
+        },
+        {
+          "native_bin": 21,
+          "reference": 312,
+          "actual": 312,
+          "difference": 0
+        },
+        {
+          "native_bin": 22,
+          "reference": 297,
+          "actual": 297,
+          "difference": 0
+        },
+        {
+          "native_bin": 23,
+          "reference": 254,
+          "actual": 254,
+          "difference": 0
+        },
+        {
+          "native_bin": 24,
+          "reference": 313,
+          "actual": 313,
+          "difference": 0
+        },
+        {
+          "native_bin": 25,
+          "reference": 267,
+          "actual": 267,
+          "difference": 0
+        },
+        {
+          "native_bin": 26,
+          "reference": 259,
+          "actual": 259,
+          "difference": 0
+        },
+        {
+          "native_bin": 27,
+          "reference": 202,
+          "actual": 202,
+          "difference": 0
+        },
+        {
+          "native_bin": 28,
+          "reference": 290,
+          "actual": 290,
+          "difference": 0
+        },
+        {
+          "native_bin": 29,
+          "reference": 234,
+          "actual": 234,
+          "difference": 0
+        },
+        {
+          "native_bin": 30,
+          "reference": 210,
+          "actual": 210,
+          "difference": 0
+        },
+        {
+          "native_bin": 31,
+          "reference": 229,
+          "actual": 229,
+          "difference": 0
+        },
+        {
+          "native_bin": 32,
+          "reference": 405,
+          "actual": 403,
+          "difference": -2
+        },
+        {
+          "native_bin": 33,
+          "reference": 374,
+          "actual": 374,
+          "difference": 0
+        },
+        {
+          "native_bin": 34,
+          "reference": 358,
+          "actual": 358,
+          "difference": 0
+        },
+        {
+          "native_bin": 35,
+          "reference": 372,
+          "actual": 372,
+          "difference": 0
+        },
+        {
+          "native_bin": 36,
+          "reference": 413,
+          "actual": 412,
+          "difference": -1
+        },
+        {
+          "native_bin": 37,
+          "reference": 374,
+          "actual": 373,
+          "difference": -1
+        },
+        {
+          "native_bin": 38,
+          "reference": 394,
+          "actual": 394,
+          "difference": 0
+        },
+        {
+          "native_bin": 39,
+          "reference": 299,
+          "actual": 299,
+          "difference": 0
+        },
+        {
+          "native_bin": 40,
+          "reference": 387,
+          "actual": 387,
+          "difference": 0
+        },
+        {
+          "native_bin": 41,
+          "reference": 284,
+          "actual": 284,
+          "difference": 0
+        },
+        {
+          "native_bin": 42,
+          "reference": 279,
+          "actual": 279,
+          "difference": 0
+        },
+        {
+          "native_bin": 43,
+          "reference": 218,
+          "actual": 218,
+          "difference": 0
+        },
+        {
+          "native_bin": 44,
+          "reference": 351,
+          "actual": 351,
+          "difference": 0
+        },
+        {
+          "native_bin": 45,
+          "reference": 250,
+          "actual": 250,
+          "difference": 0
+        },
+        {
+          "native_bin": 46,
+          "reference": 243,
+          "actual": 243,
+          "difference": 0
+        },
+        {
+          "native_bin": 47,
+          "reference": 302,
+          "actual": 302,
+          "difference": 0
+        },
+        {
+          "native_bin": 48,
+          "reference": 331,
+          "actual": 331,
+          "difference": 0
+        }
+      ],
+      "denominator_status": "scope_or_support_mismatch",
+      "max_absolute_denominator_difference": 242,
+      "frequencies": {
+        "status": "not compared until scope and actual denominators match; investigate first"
+      },
+      "partial_frequency_diagnostic": {
+        "scope": "only native bins whose measured denominator equals the reference",
+        "matched_bins": 33,
+        "unmatched_bins": 15,
+        "compared_cells": 3250,
+        "compared_species": 99,
+        "excluded_missing_or_held_cells": 50,
+        "max_absolute_difference": 4.989059076976332e-08,
+        "median_absolute_difference": 1.6844474709162838e-08,
+        "within_reference_rounding_tolerance": 3250,
+        "interpretation": "measured numerator/taxonomy agreement on matching bins; it is not parity and cannot satisfy the release gate"
+      }
+    },
+    {
+      "location": "US-IN-173",
+      "reference_sha256": "fd2ee6ed9b511884178ea562d585c841d2c0dfedf7da90814b5b134fff409b51",
+      "source_sha256": "d5a2e8b4d3e9ed78673a63e056b0bcd4501fe712277f40568ae2cffdde3c8ddd",
+      "scope": [
+        2016,
+        2025
+      ],
+      "denominators": [
+        {
+          "native_bin": 1,
+          "reference": 545,
+          "actual": 545,
+          "difference": 0
+        },
+        {
+          "native_bin": 2,
+          "reference": 302,
+          "actual": 302,
+          "difference": 0
+        },
+        {
+          "native_bin": 3,
+          "reference": 288,
+          "actual": 288,
+          "difference": 0
+        },
+        {
+          "native_bin": 4,
+          "reference": 300,
+          "actual": 300,
+          "difference": 0
+        },
+        {
+          "native_bin": 5,
+          "reference": 291,
+          "actual": 291,
+          "difference": 0
+        },
+        {
+          "native_bin": 6,
+          "reference": 365,
+          "actual": 321,
+          "difference": -44
+        },
+        {
+          "native_bin": 7,
+          "reference": 467,
+          "actual": 396,
+          "difference": -71
+        },
+        {
+          "native_bin": 8,
+          "reference": 222,
+          "actual": 221,
+          "difference": -1
+        },
+        {
+          "native_bin": 9,
+          "reference": 288,
+          "actual": 288,
+          "difference": 0
+        },
+        {
+          "native_bin": 10,
+          "reference": 312,
+          "actual": 312,
+          "difference": 0
+        },
+        {
+          "native_bin": 11,
+          "reference": 326,
+          "actual": 326,
+          "difference": 0
+        },
+        {
+          "native_bin": 12,
+          "reference": 572,
+          "actual": 572,
+          "difference": 0
+        },
+        {
+          "native_bin": 13,
+          "reference": 446,
+          "actual": 446,
+          "difference": 0
+        },
+        {
+          "native_bin": 14,
+          "reference": 509,
+          "actual": 509,
+          "difference": 0
+        },
+        {
+          "native_bin": 15,
+          "reference": 474,
+          "actual": 474,
+          "difference": 0
+        },
+        {
+          "native_bin": 16,
+          "reference": 730,
+          "actual": 730,
+          "difference": 0
+        },
+        {
+          "native_bin": 17,
+          "reference": 666,
+          "actual": 665,
+          "difference": -1
+        },
+        {
+          "native_bin": 18,
+          "reference": 597,
+          "actual": 597,
+          "difference": 0
+        },
+        {
+          "native_bin": 19,
+          "reference": 315,
+          "actual": 314,
+          "difference": -1
+        },
+        {
+          "native_bin": 20,
+          "reference": 266,
+          "actual": 266,
+          "difference": 0
+        },
+        {
+          "native_bin": 21,
+          "reference": 150,
+          "actual": 150,
+          "difference": 0
+        },
+        {
+          "native_bin": 22,
+          "reference": 118,
+          "actual": 118,
+          "difference": 0
+        },
+        {
+          "native_bin": 23,
+          "reference": 130,
+          "actual": 130,
+          "difference": 0
+        },
+        {
+          "native_bin": 24,
+          "reference": 162,
+          "actual": 161,
+          "difference": -1
+        },
+        {
+          "native_bin": 25,
+          "reference": 129,
+          "actual": 129,
+          "difference": 0
+        },
+        {
+          "native_bin": 26,
+          "reference": 125,
+          "actual": 125,
+          "difference": 0
+        },
+        {
+          "native_bin": 27,
+          "reference": 85,
+          "actual": 85,
+          "difference": 0
+        },
+        {
+          "native_bin": 28,
+          "reference": 148,
+          "actual": 148,
+          "difference": 0
+        },
+        {
+          "native_bin": 29,
+          "reference": 102,
+          "actual": 102,
+          "difference": 0
+        },
+        {
+          "native_bin": 30,
+          "reference": 110,
+          "actual": 110,
+          "difference": 0
+        },
+        {
+          "native_bin": 31,
+          "reference": 138,
+          "actual": 138,
+          "difference": 0
+        },
+        {
+          "native_bin": 32,
+          "reference": 206,
+          "actual": 206,
+          "difference": 0
+        },
+        {
+          "native_bin": 33,
+          "reference": 213,
+          "actual": 213,
+          "difference": 0
+        },
+        {
+          "native_bin": 34,
+          "reference": 185,
+          "actual": 185,
+          "difference": 0
+        },
+        {
+          "native_bin": 35,
+          "reference": 192,
+          "actual": 192,
+          "difference": 0
+        },
+        {
+          "native_bin": 36,
+          "reference": 263,
+          "actual": 262,
+          "difference": -1
+        },
+        {
+          "native_bin": 37,
+          "reference": 261,
+          "actual": 260,
+          "difference": -1
+        },
+        {
+          "native_bin": 38,
+          "reference": 201,
+          "actual": 201,
+          "difference": 0
+        },
+        {
+          "native_bin": 39,
+          "reference": 161,
+          "actual": 161,
+          "difference": 0
+        },
+        {
+          "native_bin": 40,
+          "reference": 214,
+          "actual": 214,
+          "difference": 0
+        },
+        {
+          "native_bin": 41,
+          "reference": 221,
+          "actual": 221,
+          "difference": 0
+        },
+        {
+          "native_bin": 42,
+          "reference": 172,
+          "actual": 172,
+          "difference": 0
+        },
+        {
+          "native_bin": 43,
+          "reference": 155,
+          "actual": 155,
+          "difference": 0
+        },
+        {
+          "native_bin": 44,
+          "reference": 162,
+          "actual": 162,
+          "difference": 0
+        },
+        {
+          "native_bin": 45,
+          "reference": 152,
+          "actual": 152,
+          "difference": 0
+        },
+        {
+          "native_bin": 46,
+          "reference": 157,
+          "actual": 157,
+          "difference": 0
+        },
+        {
+          "native_bin": 47,
+          "reference": 171,
+          "actual": 171,
+          "difference": 0
+        },
+        {
+          "native_bin": 48,
+          "reference": 197,
+          "actual": 197,
+          "difference": 0
+        }
+      ],
+      "denominator_status": "scope_or_support_mismatch",
+      "max_absolute_denominator_difference": 71,
+      "frequencies": {
+        "status": "not compared until scope and actual denominators match; investigate first"
+      },
+      "partial_frequency_diagnostic": {
+        "scope": "only native bins whose measured denominator equals the reference",
+        "matched_bins": 40,
+        "unmatched_bins": 8,
+        "compared_cells": 3946,
+        "compared_species": 99,
+        "excluded_missing_or_held_cells": 54,
+        "max_absolute_difference": 4.978902953811648e-08,
+        "median_absolute_difference": 1.861909578598775e-08,
+        "within_reference_rounding_tolerance": 3946,
+        "interpretation": "measured numerator/taxonomy agreement on matching bins; it is not parity and cannot satisfy the release gate"
+      }
+    }
+  ],
   "investigation_axes": [
     "snapshot vintage",
     "complete/effort/provisional filters",
@@ -13,6 +2226,5 @@
     "shared-event deduplication and conflicts",
     "source rounding and presence markers"
   ],
-  "frequency_comparison": "not performed: no matching approved EBD/SED snapshot",
-  "synthetic_tests": "separate integration tests; no real EBD denominator/frequency parity claim"
+  "publication_decision": "requires recorded review of discrepancies and coverage; numerical parity is never fabricated"
 }

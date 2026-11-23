@@ -1,6 +1,6 @@
 {
   "schema": "birdahead-geographic-preflight-v1",
-  "at": "2026-11-16T22:12:50.783391+00:00",
+  "at": "2026-11-23T02:23:39.114855+00:00",
   "evidence": "observed experiment",
   "credentials": {
     "EBIRD_API_KEY": true,
@@ -9,8 +9,8 @@
   "credential_policy": "environment overrides ~/.config/secrets/shared.env; values omitted",
   "disk": {
     "total": 494384795648,
-    "used": 371349258240,
-    "free": 123035537408
+    "used": 372137857024,
+    "free": 122246938624
   },
   "physical_memory_bytes": 17179869184,
   "logical_cpus": 8,
@@ -23,6 +23,54 @@
     "max_spill_bytes": 4000000000
   },
   "artifacts": [
+    {
+      "kind": "private_geography_artifact",
+      "filename": "crosswalk-2026.csv",
+      "bytes": 90914,
+      "sha256": "df9d5be28eebdd20cc23113db85911ca3001ee33b43a27ad0e06cd8b6f9c912f"
+    },
+    {
+      "kind": "private_geography_artifact",
+      "filename": "IBACodes.txt",
+      "bytes": 126957,
+      "sha256": "496f800620dced0b1da54cfde869055c87d8199b192e4e92305308f0d1253f29"
+    },
+    {
+      "kind": "private_geography_artifact",
+      "filename": "Protocols.txt",
+      "bytes": 3802,
+      "sha256": "671080be85e3aa3ad585c5c7bd32c1399de52f25c796e8244672cbb4004f9150"
+    },
+    {
+      "kind": "private_geography_artifact",
+      "filename": "ebd_US-IN_201601_202512_smp_relOct-2026.txt",
+      "bytes": 5957875299,
+      "sha256": "ccc42b14682f53f87e1d959ab9c22c1ca74fd44304f598e4e9ef9e5b576c8d0f"
+    },
+    {
+      "kind": "private_geography_artifact",
+      "filename": "ebd_US-IN_201601_202512_smp_relOct-2026_sampling.txt",
+      "bytes": 297073240,
+      "sha256": "3dc00ba1dd60a5e94b156b77bf00dd80f1fc0677fd608930b30d6d1ebec0f5b8"
+    },
+    {
+      "kind": "private_geography_artifact",
+      "filename": "recommended_citation.txt",
+      "bytes": 103,
+      "sha256": "1f397738b881bc0507fb9575545194b5c66796ce4b58863cce011b2d08b430dd"
+    },
+    {
+      "kind": "private_geography_artifact",
+      "filename": "terms_of_use.txt",
+      "bytes": 6703,
+      "sha256": "f9a405f4839e04f43468173962949ea5ffcb84fc91c7c204817881c117184641"
+    },
+    {
+      "kind": "private_geography_artifact",
+      "filename": "ebd_US-IN_201601_202512_smp_relOct-2026.zip",
+      "bytes": 709557235,
+      "sha256": "a5e4de9f85e7cb9a1fc63d6c1efac9593fbe1a522c6547291d0e44d0f94d358e"
+    },
     {
       "kind": "private_geography_artifact",
       "filename": "band-dates.csv",
@@ -102,6 +150,6 @@
       "sha256": "d5a2e8b4d3e9ed78673a63e056b0bcd4501fe712277f40568ae2cffdde3c8ddd"
     }
   ],
-  "ebd_approval": "unverified: API keys are independent grants; authenticated portal not inspected",
+  "ebd_approval": "unverified: owner reports eBird approval; a relOct-2026 US-IN observation/sampling pair is present in private storage, but no approval letter, submitted project description or delivery instructions were supplied",
   "public_intended_use": "BirdAhead is a public, noncommercial educational bird-learning application at birdahead.com. Raw EBD/SED, exact coordinates and authenticated responses remain private. Only eligible compact attributed derived geographic summaries are distributed; optional household progress remains private."
 }

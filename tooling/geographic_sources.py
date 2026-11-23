@@ -36,7 +36,7 @@ def preflight():
             'credential_policy':'environment overrides ~/.config/secrets/shared.env; values omitted',
             'disk':shutil.disk_usage(root)._asdict(),'physical_memory_bytes':physical,'logical_cpus':os.cpu_count(),
             'limits':Limits().__dict__,'artifacts':artifacts,
-            'ebd_approval':'unverified: API keys are independent grants; authenticated portal not inspected',
+            'ebd_approval':'unverified: owner reports eBird approval; a relOct-2026 US-IN observation/sampling pair is present in private storage, but no approval letter, submitted project description or delivery instructions were supplied',
             'public_intended_use':'BirdAhead is a public, noncommercial educational bird-learning application at birdahead.com. Raw EBD/SED, exact coordinates and authenticated responses remain private. Only eligible compact attributed derived geographic summaries are distributed; optional household progress remains private.'}
 
 
@@ -80,6 +80,58 @@ def acquire(plan_path, output, limits=Limits()):
     return result
 
 
+def extract(source, destination, members, limits=Limits()):
+    """Extract explicitly named zip members with per-member ceilings; never an entire tree.
+
+    A provider EBD delivery bundles observations, sampling events and small readme/code
+    tables in one archive. Only the exact requested member names are written, each inside
+    the input ceiling and disk reserve, and the immutable destination is never overwritten.
+    """
+    source, destination = Path(source).resolve(), Path(destination).resolve()
+    if not source.is_relative_to(PRIVATE.resolve()):
+        raise ValueError('Private source required')
+    if not members or len(set(members)) != len(members):
+        raise ValueError('Explicit unique archive members required')
+    if source.suffix != '.zip':
+        raise ValueError('Named-member extraction supports zip archives only')
+    private_path(destination)
+    result = {}
+    with zipfile.ZipFile(source) as archive:
+        available = {i.filename: i for i in archive.infolist() if not i.is_dir()}
+        for name in members:
+            if Path(name).name != name:
+                raise ValueError('Archive member must not contain a path')
+            info = available.get(name)
+            if info is None:
+                raise ValueError('Requested archive member is absent')
+            if info.file_size <= 0 or info.file_size > limits.max_input_bytes:
+                raise ValueError('Member size unknown or outside the input ceiling')
+            target = destination / name
+            if target.exists():
+                raise ValueError('Immutable extracted member already exists')
+            temporary = target.with_name(name + '.part')
+            if temporary.exists():
+                raise ValueError('Previous extraction partial exists; choose a fresh destination')
+            limits.check_disk(destination, info.file_size)
+            size = 0
+            try:
+                with archive.open(info) as stream, temporary.open('xb') as output:
+                    temporary.chmod(0o600)
+                    while chunk := stream.read(1024 * 1024):
+                        size += len(chunk)
+                        if size > limits.max_input_bytes:
+                            raise ValueError('Extracted member exceeds the input ceiling')
+                        limits.check_disk(destination, len(chunk))
+                        output.write(chunk)
+                if size != info.file_size:
+                    raise ValueError('Extracted size disagrees with the archive directory')
+                temporary.replace(target)
+            finally:
+                temporary.unlink(missing_ok=True)
+            result[name] = {'bytes': size, 'sha256': digest(target)}
+    return result
+
+
 def unpack(source, destination, limits=Limits()):
     """Bounded one-file gzip/zip expansion; never extract member paths or an entire archive tree."""
     source,destination=Path(source).resolve(),Path(destination).resolve()
@@ -114,8 +166,9 @@ def unpack(source, destination, limits=Limits()):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command',choices=['preflight','recent','acquire','unpack'],nargs='?',default='preflight')
+    parser.add_argument('command',choices=['preflight','recent','acquire','unpack','extract'],nargs='?',default='preflight')
     parser.add_argument('--plan',type=Path);parser.add_argument('--source',type=Path);parser.add_argument('--output',type=Path)
+    parser.add_argument('--member',action='append',default=[])
     parser.add_argument('--max-download-bytes',type=int,default=64_000_000)
     parser.add_argument('--max-input-bytes',type=int,default=500_000_000)
     parser.add_argument('--disk-reserve-bytes',type=int,default=20_000_000_000)
@@ -127,6 +180,12 @@ if __name__=='__main__':
     elif args.command=='acquire':
         if not args.plan or not args.output:parser.error('Private --plan and --output required')
         result=acquire(args.plan,args.output,limits)
+    elif args.command=='extract':
+        if not args.source or not args.output or not args.member:parser.error('Private --source, --output and at least one --member required')
+        result=extract(args.source,args.output,args.member,limits)
+        save(args.output/'extraction.json',{'schema':'birdahead-source-extraction-v1','at':now(),
+             'archive':{'filename':args.source.name,'bytes':args.source.stat().st_size,'sha256':digest(args.source)},
+             'members':result,'evidence':'observed experiment'})
     else:
         if not args.source or not args.output:parser.error('Private --source and --output required')
         result=unpack(args.source,args.output,limits)

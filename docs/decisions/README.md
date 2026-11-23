@@ -17,3 +17,4 @@ Records distinguish owner requirements from recommendations. A proposed architec
 
 - [0011 — public educational utility with private personalization](0011-public-utility.md)
 - [0012 — shared visual tokens and an accessibility floor](0012-ui-quality-baseline.md)
+- [0013 — crosswalk keyed on scientific name and source category](0013-crosswalk-source-category.md)

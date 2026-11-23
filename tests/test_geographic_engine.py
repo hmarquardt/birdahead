@@ -20,9 +20,15 @@ class GeographicEngineTests(unittest.TestCase):
         self.root=Path(tempfile.mkdtemp(prefix='test-geographic-',dir=PRIVATE))
         self.limits=Limits(disk_reserve_bytes=1,max_spill_bytes=100_000_000,memory_mb=256)
         self.sed=self.root/'sed.txt';self.ebd=self.root/'ebd.txt';self.cross=self.root/'cross.csv'
-        self.cross.write_text('scientific_name,species_code,decision,rationale\nFixture species,fixture,accepted,scientific concept agreement\nFixture subspecies,fixture,accepted,documented parent\nAmbiguous bird,,unresolved,split unresolved\n')
+        self.cross.write_text('scientific_name,source_category,species_code,decision,rationale\n'
+                              'Fixture species,species,fixture,accepted,scientific concept agreement\n'
+                              'Fixture species,domestic,,excluded,domestic form reported separately\n'
+                              'Fixture subspecies,issf,fixture,accepted,documented parent\n'
+                              'Ambiguous bird,spuh,,unresolved,split unresolved\n')
         self.members=[self.event('a','G'),self.event('b','G'),self.event('zero'),self.event('next',day='2021-02-28'),self.event('other',county='US-AA-002',lon=-86.5),self.event('incomplete',complete='0')]
-        self.observations=[['a','Fixture species','X','1'],['b','Fixture subspecies','3','1'],['a','Ambiguous bird','X','1'],['next','Fixture species','2','1'],['other','Fixture species','3','0']]
+        self.observations=[['a','Fixture species','species','X','1'],['a','Fixture species','domestic','X','1'],
+                           ['b','Fixture subspecies','issf','3','1'],['a','Ambiguous bird','spuh','X','1'],
+                           ['next','Fixture species','species','2','1'],['other','Fixture species','species','3','0']]
         self.config={'start_year':2020,'end_year':2021,'minimum_support':2,'effort':{},'locations':[
             {'id':'state','kind':'state','name':'Synthetic state','coverage_states':['US-AA'],'selector':{'type':'state','ids':['US-AA']}},
             {'id':'county','kind':'county','name':'Synthetic county','coverage_states':['US-AA'],'parent':'state','selector':{'type':'county','ids':['US-AA-001']}},
@@ -52,7 +58,7 @@ class GeographicEngineTests(unittest.TestCase):
         path,manifest,reused=self.run_build();self.assertFalse(reused)
         self.assertEqual(manifest['metrics']['events'],4)
         self.assertEqual(manifest['metrics']['detections'],2)
-        self.assertEqual(manifest['metrics']['taxonomy_holds'],1)
+        self.assertEqual(manifest['metrics']['taxonomy_holds'],2)
         rows=self.query(path,"SELECT sample_size,detections,reporting_frequency,value_status FROM read_parquet(?,hive_partitioning=true) WHERE location='county' AND period='multi' AND native_bin=1")
         self.assertEqual(rows,[(2,1,.5,'supported')])
         rows=self.query(path,"SELECT sample_size,detections,reporting_frequency,value_status FROM read_parquet(?,hive_partitioning=true) WHERE location='county' AND period='2021' AND native_bin IN (1,8) ORDER BY native_bin")
@@ -78,7 +84,7 @@ class GeographicEngineTests(unittest.TestCase):
     def test_scope_mismatch_orphans_bad_taxonomy_and_parent_cycles_fail(self):
         self.snapshot['artifacts']['sed']['snapshot_id']='different';save(self.snapshot_path,self.snapshot)
         with self.assertRaises(ValueError):self.run_build()
-        self.write();self.observations.append(['orphan','Fixture species','1','1']);self.write()
+        self.write();self.observations.append(['orphan','Fixture species','species','1','1']);self.write()
         with self.assertRaises(ValueError):self.run_build()
         self.observations.pop();self.config['locations'][0]['parent']='county';self.write()
         with self.assertRaises(ValueError):self.run_build()

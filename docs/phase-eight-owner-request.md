@@ -4,6 +4,8 @@
 
 **Owner-reported approval; scope not yet verified.** The owner reports the request was approved. Do not submit the original request again. The continuation found no approval documentation or EBD/SED delivery in the project private cache or Downloads; Documents could not be inspected because macOS denied access. The original November 16 request below is historical, not evidence of what was submitted or approved.
 
+**Update, November 22, 2026:** item 3 below is now partially satisfied. A statewide `EBD_relOct-2026` observation table with its matching sampling-event table was supplied and processed privately; it is coherent, covers 2016-01-01–2025-12-31 and all 92 Indiana counties, and reproduces the reference frequencies exactly on every comparable cell. Items 1, 2 (grant scope and public-use terms), 4 and 5 remain outstanding, so nothing may be published. See [measured processing and blockers](phase-eight-continuation.md#delivered-ebdsed-pair--measured-processing-november-22-2026).
+
 Supply the following existing records under ignored `experiments/private/geography/ebd/`, or provide their local paths:
 
 1. The complete approval email/letter or saved project approval record, including date, project/request identifier, conditions and attachments, **plus the project description actually submitted**. This establishes whether approval is for EBD access, regional extracts, matching SED and BirdAhead's public noncommercial use.

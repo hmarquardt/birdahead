@@ -28,7 +28,7 @@ SCHEMAS = {
     'sed': ['SAMPLING EVENT IDENTIFIER','GROUP IDENTIFIER','ALL SPECIES REPORTED','OBSERVATION DATE',
             'STATE CODE','COUNTY CODE','LOCALITY ID','LATITUDE','LONGITUDE','PROTOCOL CODE',
             'DURATION MINUTES','EFFORT DISTANCE KM','NUMBER OBSERVERS'],
-    'ebd': ['SAMPLING EVENT IDENTIFIER','SCIENTIFIC NAME','OBSERVATION COUNT','APPROVED'],
+    'ebd': ['SAMPLING EVENT IDENTIFIER','SCIENTIFIC NAME','CATEGORY','OBSERVATION COUNT','APPROVED'],
 }
 SAFE_ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$')
 
@@ -98,6 +98,10 @@ def source_view(db, kind, path):
     # project required fields; parsing/conversion is explicit and malformed rows fail closed.
     with path.open(encoding='utf-8-sig',newline='') as stream:
         header=next(csv.reader(stream,delimiter='\t'))
+    # Provider exports end each line with a trailing delimiter, so the last header name is
+    # empty. A named placeholder keeps the strict all-VARCHAR projection declarable; the
+    # unnamed field is never selected.
+    header=[name if name else f'_unnamed_{index}' for index,name in enumerate(header)]
     if len(header)!=len(set(header)) or set(SCHEMAS[kind])-set(header):
         raise ValueError(f'{kind} header missing/duplicate required columns')
     columns=', '.join(f'{sql_string(h)}: \'VARCHAR\'' for h in header)
@@ -166,13 +170,17 @@ def normalize(snapshot, paths, root, limits):
             count(*)::INTEGER contributing_checklists FROM members JOIN eligible_groups USING(event_id) GROUP BY event_id''')
         with paths['crosswalk'].open(newline='') as stream:
             mappings=list(csv.DictReader(stream))
-        if not mappings or any(not r.get('scientific_name') or r.get('decision') not in ['accepted','unresolved','excluded']
+        if not mappings or any(not r.get('scientific_name') or not r.get('source_category')
+                               or r.get('decision') not in ['accepted','unresolved','excluded']
                                or (r['decision']=='accepted' and (not SAFE_ID.fullmatch(r.get('species_code','')) or not r.get('rationale'))) for r in mappings):
-            raise ValueError('Crosswalk needs explicit accepted/unresolved/excluded decisions and accepted rationale')
-        if len({r['scientific_name'] for r in mappings}) != len(mappings):
+            raise ValueError('Crosswalk needs a source category, explicit accepted/unresolved/excluded decisions and accepted rationale')
+        # Keying on the source category keeps a separately reported domestic/feral form from
+        # being merged into a wild species row while still supporting feral-only species.
+        if len({(r['scientific_name'],r['source_category'].strip().lower()) for r in mappings}) != len(mappings):
             raise ValueError('Ambiguous taxonomy concept crosswalk')
-        db.execute('CREATE TABLE crosswalk(scientific_name VARCHAR,species_code VARCHAR,decision VARCHAR,rationale VARCHAR)')
-        db.executemany('INSERT INTO crosswalk VALUES(?,?,?,?)',[(r['scientific_name'],r.get('species_code') or None,r['decision'],r.get('rationale')) for r in mappings])
+        db.execute('CREATE TABLE crosswalk(scientific_name VARCHAR,source_category VARCHAR,species_code VARCHAR,decision VARCHAR,rationale VARCHAR)')
+        db.executemany('INSERT INTO crosswalk VALUES(?,?,?,?,?)',[(r['scientific_name'],r['source_category'].strip().lower(),
+            r.get('species_code') or None,r['decision'],r.get('rationale')) for r in mappings])
         # Reject invalid quality/count fields rather than quietly treating corrupted observations as absence.
         if db.execute('''SELECT count(*) FROM ebd_raw WHERE "SAMPLING EVENT IDENTIFIER" IS NULL OR "SCIENTIFIC NAME" IS NULL
             OR "APPROVED" IS NULL OR lower("APPROVED") NOT IN ('0','1','false','true')
@@ -186,13 +194,14 @@ def normalize(snapshot, paths, root, limits):
             raise ValueError('EBD contains events absent from matching SED')
         db.execute('''CREATE TABLE detections AS SELECT DISTINCT e.event_id,e.year,e.state,c.species_code
             FROM ebd_raw b JOIN members m ON b."SAMPLING EVENT IDENTIFIER"=m.checklist_id
-            JOIN events e USING(event_id) JOIN crosswalk c ON b."SCIENTIFIC NAME"=c.scientific_name
+            JOIN events e USING(event_id)
+            JOIN crosswalk c ON b."SCIENTIFIC NAME"=c.scientific_name AND lower(b."CATEGORY")=c.source_category
             WHERE lower(b."APPROVED") IN ('1','true') AND c.decision='accepted'
             AND (upper(b."OBSERVATION COUNT")='X' OR try_cast(b."OBSERVATION COUNT" AS DOUBLE)>0)''')
         db.execute('''CREATE TABLE taxonomy_holds AS SELECT b."SCIENTIFIC NAME" scientific_name,
-            coalesce(c.decision,'unmapped') decision,count(*) observations FROM ebd_raw b
-            LEFT JOIN crosswalk c ON b."SCIENTIFIC NAME"=c.scientific_name
-            WHERE c.decision IS DISTINCT FROM 'accepted' GROUP BY 1,2''')
+            lower(b."CATEGORY") source_category,coalesce(c.decision,'unmapped') decision,count(*) observations FROM ebd_raw b
+            LEFT JOIN crosswalk c ON b."SCIENTIFIC NAME"=c.scientific_name AND lower(b."CATEGORY")=c.source_category
+            WHERE c.decision IS DISTINCT FROM 'accepted' GROUP BY 1,2,3''')
         metrics={table:db.execute(f'SELECT count(*) FROM {table}').fetchone()[0] for table in ['members','events','detections','taxonomy_holds']}
         metrics['excluded_groups']=db.execute('SELECT count(DISTINCT event_id) FROM members WHERE event_id NOT IN (SELECT event_id FROM eligible_groups)').fetchone()[0]
         # Parallel scans/joins; one deterministic writer per partition.
@@ -204,7 +213,8 @@ def normalize(snapshot, paths, root, limits):
             if not list((stage/table).rglob('*.parquet')):
                 db.execute(f'COPY {table} TO ? (FORMAT PARQUET,COMPRESSION ZSTD)',[str(stage/table/'empty.parquet')])
         for table in ['crosswalk','taxonomy_holds']:
-            db.execute(f'COPY (SELECT * FROM {table} ORDER BY scientific_name) TO ? (FORMAT PARQUET,COMPRESSION ZSTD)',[str(stage/(table+'.parquet'))])
+            order='scientific_name,source_category'
+            db.execute(f'COPY (SELECT * FROM {table} ORDER BY {order}) TO ? (FORMAT PARQUET,COMPRESSION ZSTD)',[str(stage/(table+'.parquet'))])
         db.close();db=None
         (stage/'processing.duckdb').unlink()
         shutil.rmtree(stage/'spill',ignore_errors=True)
