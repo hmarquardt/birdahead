@@ -125,7 +125,7 @@ The accepted engine build is stricter still, because it holds every member of a 
 Two measured causes explain the shortfall, and neither is parity:
 
 1. **The public barchart counts more checklist units than the delivered EBD contains in mid-February.** Native bins 6–8 are 8–21 February, the Great Backyard Bird Count window in every year 2016–2025. They account for 702 of the 981 missing samples. In Vanderburgh bin 7 the reference reports 887 samples while the delivered sampling table contains 807 checklists and 645 shared-deduplicated complete units, so no EBD-derived definition reaches the reference there. The most plausible explanation is that GBBC-window records counted by the public barchart are absent from this EBD delivery; that remains a hypothesis, not provider-confirmed.
-2. **The recorded shared-group conflict quarantine costs about 299 samples.** 1,983 complete shared groups statewide have members that disagree on effort metadata and the engine holds them by design; 242 of those fall in Greene County, which is why Greene matches only 2 of 48 bins while six counties match 33–45. Relaxing the rule would change the accepted numerator/denominator population, so it is left as an owner decision rather than applied unilaterally.
+2. **The engine's shared-group rules cost 299 samples.** 1,983 complete shared groups statewide have members that disagree on effort metadata and are held by design; those account for 289 of the 299 pilot samples, 242 of them in Greene County, which is why Greene matches only 2 of 48 bins while six counties match 33–45. The remaining 10 are groups where one member is marked incomplete. Relaxing the rule would change the accepted numerator/denominator population, so it is left as an owner decision rather than applied unilaterally.
 
 **Frequency comparison where denominators match:** on the 241 bins whose measured denominator equals the reference, 23,657 reference cells across 99 species agree with the engine's reporting frequency at the source's 7-decimal precision (maximum absolute difference 4.99e-8). The numerator, taxonomy, shared-event deduplication and native-bin pipeline therefore reproduce the published product exactly and are not the source of the discrepancy.
 
@@ -150,7 +150,7 @@ Sanitized evidence: [delivery and validation measurements](../experiments/phase-
 
 1. Supply the approval letter or saved project record with its conditions, **plus the project description that was actually submitted**, under ignored `experiments/private/geography/ebd/`. That is the only document that can turn the provider terms into a scoped grant for BirdAhead's intended use.
 2. Decide whether the Great Backyard Bird Count window difference matters for the release decision, or ask eBird support why the public county barchart counts more mid-February checklist units than the delivered sampling table.
-3. Decide whether the shared-group conflict rule should keep holding groups with inconsistent effort metadata (current behaviour, about 299 fewer samples across the pilot) or move to identity-only consistency.
+3. Decide whether the shared-group rule should keep holding groups with inconsistent effort metadata (current behaviour, 289 of the 299 pilot samples) or move to identity-only consistency.
 4. Provide any written Status and Trends consent separately; the historical lane does not depend on it.
 
 Reproduce the private-snapshot steps without re-downloading anything:

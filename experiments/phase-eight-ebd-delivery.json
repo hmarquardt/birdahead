@@ -278,7 +278,7 @@
     "leading_hypothesis": "The public county barchart counts slightly more complete checklist units than the delivered EBD contains, concentrated in the Great Backyard Bird Count window (8-21 February across 2016-2025). No EBD-based definition, including a raw ungrouped checklist count, reaches the reference total in those bins.",
     "quarantine": {
       "complete_shared_groups_with_inconsistent_effort_metadata_statewide": 1983,
-      "note": "the engine holds every member of a conflicting shared group; 242 of these fall in Greene County"
+      "note": "the engine holds every member of a conflicting shared group; that accounts for 289 pilot samples (242 in Greene), and a further 10 units are shared groups with one incomplete member"
     },
     "absent_species": "Whooping Crane has no rows in the delivered Indiana EBD although the reference barchart reports non-zero frequencies (sensitive-species suppression); it cannot be reproduced from this source."
   },
