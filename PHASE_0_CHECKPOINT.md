@@ -35,6 +35,19 @@ The formal coverage failures involved both cores on 41 dates, west only on seven
 
 To regenerate just this diagnostic, run `uv run --locked python -m tooling.thermal.rejections`.
 
+### 3. Later imagery access
+
+**Observed experiment, 2026-12-06 UTC.** Exact-product lookups only. Both are real Tier 1 Collection 2 Level 2 surface-temperature products. Neither yielded the required thermal and QA rasters through the authorized access paths available in this checkout. No new scene decision or temperature was recorded. [Timestamped product IDs, endpoints and HTTP evidence](experiments/thermal/recent-pair-access.json).
+
+| Acquisition | USGS product ID | USGS and Earth Search catalog result | Local quality decision |
+|---|---|---|---|
+| 2026-10-11 | `LC09_L2SP_022033_20261011_20261012_02_T1` | Both listed the product and thermal assets | Unmeasured |
+| 2026-11-20 | `LC08_L2SP_022033_20261120_20261201_02_T1` | Both listed the product and thermal assets | Unmeasured |
+
+For each product, Planetary Computer returned 404 for the item and a successful public-token Azure prefix listing returned zero objects across matching processing revisions. At LandsatLook, a range request for ST_B10 returned HTTP 200 HTML at the EROS login host. Earth Search listed all six required science/QA layers and MTL, but its data links pointed to the USGS requester-pays S3 bucket. Anonymous range requests returned 403. Google Earth Engine returned 401 on the individual asset lookups. Google's Collection 2 storage bucket returned 400 explicitly requiring a requester-pays project. No configured USGS or Earth Engine credentials were found for this use. No billing project or requester-pays option was used. This establishes an access blocker for the tested paths. Catalog metadata alone cannot determine water quality. [USGS cloud access terms](https://www.usgs.gov/landsat-missions/landsat-commercial-cloud-data-access) · [Google Collection 2 access](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2) · [Earth Engine access requirements](https://developers.google.com/earth-engine/guides/access).
+
+**Closeout result.** August 24, 2026 remains the latest confirmed usable observation, with a west-minus-east difference of +3.55 °C. Its absolute local accuracy still lacks independent field calibration. The three objectives used existing observations and thresholds. The 102 Python tests, 28 app tests and standalone browser verification passed. Both Vite builds succeeded; the existing production app build emitted its two previously recorded CSS warnings. The feature branch is the delivery boundary.
+
 ## Original single-map handoff
 
 **Smallest remaining task to produce a map: none.** The artifact below is defensible as a quality-screened, single-overpass estimate of **open-water skin temperature in two predefined sampling cores**. The published geographic outline includes unsampled water south of the dike tip. Gray areas have no displayed measurement. Independent calibration of local absolute temperature, circulation direction and industrial heat output remains open.
