@@ -2,7 +2,22 @@
 
 **Saved 2026-12-05 on `feat/thermal-habitat-observatory`, based on `aa53bc0`.** This is a local research handoff. The scope was reduced after acquisition, processing, figure generation and one independent download-and-replay. The production Worker, D1, R2, PWA entry point, workflows and deployment settings received no changes. No merge, deployment or paid resource was requested or performed.
 
-## One map is already available
+## Limited closeout following b152554
+
+### 1. Dashboard verified
+
+**Observed experiment, 2026-12-06 UTC.** Served the standalone Vite build over loopback. Chrome 158.0.8127.108 selected the latest accepted overpass by default. All 60 selections matched their observation receipts for west, east and control medians, Celsius units, UTC date/time, age, and source URL. Eleven maps decoded and matched the committed PNG checksums. All 49 rejected selections removed the previous map and showed an unavailable difference. The history and calendar images decoded, and the native footprint and uncertainty disclosures were present.
+
+Before repair, the selector expanded the page to 402 px at both 390 and 320 px widths. The readings card could scroll the date completely offscreen, and leaving the tab open across a simulated day kept the old age. The selector now fits its column, the card repeats the historical UTC overpass time, and the age refreshes while open and when visibility changes. The repeat browser run passed at 1280, 768, 390 and 320 px, on accepted and rejected views, with no page exceptions. These are browser viewport checks, not physical-device tests.
+
+Reproduce from the repository root with the existing app dependencies and local Chrome:
+
+```sh
+app/node_modules/.bin/vite build app/research/thermal --base ./ --outDir ../../../experiments/private/thermal/dashboard
+uv run --locked --with playwright python -m tooling.thermal.verify_dashboard
+```
+
+## Original single-map handoff
 
 **Smallest remaining task to produce a map: none.** The artifact below is defensible as a quality-screened, single-overpass estimate of **open-water skin temperature in two predefined sampling cores**. The published geographic outline includes unsampled water south of the dike tip. Gray areas have no displayed measurement. Independent calibration of local absolute temperature, circulation direction and industrial heat output remains open.
 

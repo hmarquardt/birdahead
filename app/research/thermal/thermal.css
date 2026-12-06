@@ -3,7 +3,7 @@
 header,footer{color:#44655b;border-bottom:1px solid #b5c5bb;display:flex;justify-content:space-between;padding-bottom:14px}
 header span:first-child{font-weight:750}h1,h2{font-family:Georgia,serif;font-weight:500}h1{font-size:clamp(42px,8vw,72px);margin:26px 0 0;line-height:1.1}
 h2{font-size:26px;margin:0 0 12px}.intro{margin:10px 0 24px}.toolbar{display:flex;align-items:center;gap:24px;justify-content:space-between;border-block:1px solid #b5c5bb;padding:14px 0}
-label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}select{padding:8px;color:inherit;font:inherit;background:white;border:1px solid #8eaaa0;border-radius:4px;max-width:100%}
+.toolbar>div{max-width:100%;min-width:0}label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}select{padding:8px;color:inherit;font:inherit;background:white;border:1px solid #8eaaa0;border-radius:4px;max-width:100%}
 .toolbar p{margin:0}.panels{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;margin:24px 0}.map,.readings,.history{background:white;border:1px solid #d7e0da;border-radius:6px}
 img{max-width:100%;height:auto;display:block}.map{align-self:start;overflow:hidden}.empty,.readings,.history{padding:clamp(16px,3vw,28px)}
 .delta{font-size:clamp(32px,5vw,52px);margin:12px 0 0;line-height:1.1;color:#733a27}.delta+p{margin-top:2px}table{width:100%;font-size:14px;border-collapse:collapse}th,td{text-align:right;padding:8px 0;border-bottom:1px solid #d7e0da}th:first-child{text-align:left}

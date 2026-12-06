@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import scenes from "../../../experiments/thermal/scene-index.json";
 import chart from "../../../experiments/thermal/figures/gradient.png";
@@ -16,7 +16,17 @@ const temp = n => n == null ? "Unavailable" : n.toFixed(1) + " °C";
 function Observatory() {
   const [product, setProduct] = useState(scenes.find(s => s.status === "accepted")?.product ?? scenes[0].product);
   const scene = scenes.find(s => s.product === product);
-  const age = Math.floor((Date.now() - Date.parse(scene.acquired)) / 86400000);
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const refresh = () => setNow(Date.now());
+    const timer = window.setInterval(refresh, 60000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
+  const age = Math.floor((now - Date.parse(scene.acquired)) / 86400000);
   const date = scene.acquired.slice(0, 10);
   const values = scene.statistics;
   return <main>
@@ -31,6 +41,7 @@ function Observatory() {
       <section className="map">{maps[product] ? <img src={maps[product]} alt={`Georeferenced surface temperatures in the Gibson Lake sampling cores on ${date}`} /> :
         <div className="empty"><h2>{labels[scene.status]}</h2><p>The two basin cores did not both meet the coverage requirement on {date}.</p></div>}</section>
       <section className="readings"><h2>Basin measurements</h2>
+        <small>Historical overpass · <time dateTime={scene.acquired}>{date} at {scene.acquired.slice(11, 16)} UTC</time></small>
         <p className="delta">{scene.difference == null ? "Unavailable" : (scene.difference >= 0 ? "+" : "") + temp(scene.difference)}</p>
         <p>West minus east</p>
         <table><thead><tr><th>Sampling core</th><th>Median</th><th>Valid area</th></tr></thead><tbody>
