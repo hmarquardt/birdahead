@@ -17,6 +17,24 @@ app/node_modules/.bin/vite build app/research/thermal --base ./ --outDir ../../.
 uv run --locked --with playwright python -m tooling.thermal.verify_dashboard
 ```
 
+### 2. Why the original 49 scenes were rejected
+
+**Observed experiment.** Read the saved decisions and the existing baseline Gibson QA bitfields. The diagnostic checked both core cell counts against each original receipt. No temperature window was fetched or recomputed. Each scene appears once in the following breakdown. The additional mask-bit counts below it can overlap. [Per-scene and per-core evidence](experiments/thermal/rejection-diagnostics.csv) · [Offline diagnostic](tooling/thermal/rejections.py).
+
+| Final recorded decision and diagnostic | Scenes |
+|---|---:|
+| Cloud-obscured. Both cores had ≥90% direct cloud/shadow/cirrus flags. | 15 |
+| Insufficient valid water. Cloud/shadow/cirrus or the 1 km cloud-distance exclusion alone removed enough cells to fail at least one core. | 21 |
+| Insufficient valid water. Cloud/proximity flags alone left enough cells in both cores, but the ST_QA screen alone removed enough to fail at least one. | 13 |
+| Missing thermal product / unavailable mirror asset / final processing error among these 49 | 0 / 0 / 0 |
+| **Total** | **49** |
+
+The formal coverage failures involved both cores on 41 dates, west only on seven, and east only on one. Across all 49, the uncertainty exclusion (ST_QA missing or >3 K) by itself affected more than 40% of at least one core on **49** dates. The corresponding counts for direct cloud, cloud proximity, missing water flag and freeze/snow were **22, 36, 22 and 6**. Fill, saturation and emissivity/high-temperature flags individually crossed that threshold on zero dates. ST_QA includes cloud-distance information. These are overlapping screening diagnostics; the bitfield cannot establish a unique atmospheric cause or distinguish every cause within a combined bit.
+
+**Interpretation of 18.3%.** The denominator is 60 processed scenes. The deliberately clearer historical subset passed on 4/14 dates (28.6%), the complete *eligible mirrored Tier 1* 2025 cohort on 6/34 (17.6%), and the consecutive recent eligible subset on 1/12 (8.3%). This is a measured sample yield. It cannot estimate archive-wide usability without measuring the unselected scenes and addressing mirror, tier and seasonal selection. Of 405 catalog opportunities, 44 had no standard thermal product. Of the 361 with thermal products, 16 lacked a corresponding mirror item at inventory time, 345 had one and 280 met the Tier 1/full-core candidate rules. Those availability filters precede scientific rejection. They can change which dates are tested; the direction and size of that bias are unknown. No threshold or validated observation changed.
+
+To regenerate just this diagnostic, run `uv run --locked python -m tooling.thermal.rejections`.
+
 ## Original single-map handoff
 
 **Smallest remaining task to produce a map: none.** The artifact below is defensible as a quality-screened, single-overpass estimate of **open-water skin temperature in two predefined sampling cores**. The published geographic outline includes unsampled water south of the dike tip. Gray areas have no displayed measurement. Independent calibration of local absolute temperature, circulation direction and industrial heat output remains open.
