@@ -56,3 +56,6 @@ wrangler.production.generated.jsonc
 
 # PWA application icons are source assets, not bird media.
 !app/public/*.png
+
+# Small observed thermal research figures for the standalone local prototype.
+!experiments/thermal/figures/*.png
